@@ -18,23 +18,26 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
 
       - uses: actions/setup-java@v4
+        id: java
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - uses: gradle/actions/setup-gradle@v4
-
       - name: Testen und APK bauen
+        id: build
         run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "Android SDK: $ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           chmod +x gradlew
           set -o pipefail
           ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug 2>&1 | tee build.log
 
       - name: APK bereitstellen
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -52,6 +55,7 @@ jobs:
           cd /tmp/status
           git init -q -b ci-status
           echo "${{ job.status }} ${GITHUB_SHA}" > status.txt
+          echo "checkout=${{ steps.checkout.outcome }} java=${{ steps.java.outcome }} build=${{ steps.build.outcome }} release=${{ steps.release.outcome }}" >> status.txt
           if [ -f "$GITHUB_WORKSPACE/build.log" ]; then tail -n 500 "$GITHUB_WORKSPACE/build.log" > build-tail.txt; else echo "kein Log" > build-tail.txt; fi
           find "$GITHUB_WORKSPACE/app/build/test-results" -name "*.xml" -exec cat {} + > tests.xml 2>/dev/null || true
           git add .
