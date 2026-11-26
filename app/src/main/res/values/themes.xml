@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pb_blue">#0B1E8F</color>
+    <color name="pb_night">#030A3D</color>
+    <style name="Theme.Partyboerse" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pb_night</item>
+        <item name="android:statusBarColor">#040A32</item>
+        <item name="android:navigationBarColor">#030828</item>
+        <item name="android:colorAccent">#FFCC33</item>
+    </style>
+</resources>

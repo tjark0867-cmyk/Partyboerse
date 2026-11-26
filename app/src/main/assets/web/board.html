@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Partybörse – Spielbrett</title>
+  <link rel="stylesheet" href="/static/base.css" />
+  <link rel="stylesheet" href="/static/board.css" />
+</head>
+<body class="board-page">
+  <div id="stage">
+    <header id="top"></header>
+    <section id="grid"></section>
+    <aside id="side">
+      <div class="panel" id="rank"></div>
+      <div class="panel" id="feed"></div>
+    </aside>
+    <footer id="ticker"><div class="label">KURSE</div><div class="track"><div class="run" id="run"></div></div></footer>
+    <div id="spot"></div>
+    <div id="popup"></div>
+    <div id="eil"></div>
+    <div id="overlay"></div>
+  </div>
+  <button id="sound">Ton an</button>
+  <script src="/static/common.js"></script>
+  <script src="/static/board.js"></script>
+</body>
+</html>

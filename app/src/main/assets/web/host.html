@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#040a32" />
+  <title>Partybörse – Gastgeber</title>
+  <link rel="stylesheet" href="/static/base.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+  <style>
+    .hq { display: flex; gap: 14px; align-items: center; }
+    .hq img { width: 132px; height: 132px; background: #fff; padding: 6px; border-radius: 12px; flex: none; }
+    .url { word-break: break-all; font-weight: 700; font-size: 15px; }
+    .pl { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .pl .nm { flex: 1; font-weight: 700; }
+    .pl .w { font-family: var(--display); font-size: 18px; }
+    .pl i { width: 10px; height: 10px; border-radius: 50%; }
+    .pl.off .nm { opacity: 0.5; }
+    .tl { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .tl .tx { font-weight: 700; line-height: 1.3; }
+    .tl .bt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kv .k { font-size: 12px; color: var(--sub); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .kv .v { font-family: var(--display); font-size: 30px; }
+    .sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-weight: 700; }
+    .sw input { width: 24px; height: 24px; accent-color: var(--gold); }
+    .netb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ans { display: flex; gap: 8px; margin-top: 8px; }
+    .ans input { flex: 1; }
+  </style>
+</head>
+<body class="app">
+  <div class="head"><div class="in"><div class="logo">PARTY<br>BÖRSE</div><div style="margin-left:auto;text-align:right"><div class="muted" style="font-weight:800;letter-spacing:.08em;font-size:11px">GASTGEBER</div><div id="hparty" style="font-weight:800"></div></div></div></div>
+  <main class="wrap" id="main"></main>
+  <div id="layer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/host.js"></script>
+</body>
+</html>
